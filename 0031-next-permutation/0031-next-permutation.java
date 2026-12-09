@@ -3,17 +3,14 @@ class Solution {
 
         int i = nums.length - 2;
 
-        // Find the first decreasing element from right
         while (i >= 0 && nums[i] >= nums[i + 1]) {
             i--;
         }
 
-        // If a decreasing element exists
         if (i >= 0) {
 
             int j = nums.length - 1;
 
-            // Find element just greater than nums[i]
             while (nums[j] <= nums[i]) {
                 j--;
             }
@@ -21,7 +18,6 @@ class Solution {
             swap(nums, i, j);
         }
 
-        // Reverse the remaining part
         reverse(nums, i + 1, nums.length - 1);
     }
 
